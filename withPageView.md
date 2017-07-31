@@ -1,5 +1,3 @@
-## withPageView
-
 | Author | [@sergeybekrin](https://github.com/sergeybekrin) |
 | --- | --- |
 | Usage | Triggers a pageview when a component is mounted. |
