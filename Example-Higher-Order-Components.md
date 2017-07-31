@@ -1,6 +1,6 @@
 ## withPageView
 
-| Author | @sergeybekrin |
+| Author | [@sergeybekrin](https://github.com/sergeybekrin) |
 | --- | --- |
 | Usage | Triggers a pageview when a component is mounted. |
 | Dependencies | hoist-non-react-statics: ^1.2.0 |
