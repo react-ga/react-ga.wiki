@@ -21,7 +21,7 @@ ReactDOM.render(
 
 ### Code
 ```js
-import React from 'react';
+import React, { Component } from 'react';
 import GoogleAnalytics from 'react-ga';
 
 GoogleAnalytics.initialize('UA-0000000-0');
