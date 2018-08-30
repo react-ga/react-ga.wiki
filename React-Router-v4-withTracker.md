@@ -21,10 +21,10 @@ ReactDOM.render(
 
 ### Code
 ```js
-import React, { Component } from 'react';
-import GoogleAnalytics from 'react-ga';
+import React, { Component, } from "react";
+import GoogleAnalytics from "react-ga";
 
-GoogleAnalytics.initialize('UA-0000000-0');
+GoogleAnalytics.initialize("UA-0000000-0");
 
 const withTracker = (WrappedComponent, options = {}) => {
   const trackPage = page => {
@@ -35,15 +35,19 @@ const withTracker = (WrappedComponent, options = {}) => {
     GoogleAnalytics.pageview(page);
   };
 
+  // eslint-disable-next-line
   const HOC = class extends Component {
     componentDidMount() {
-      const page = this.props.location.pathname;
+      // eslint-disable-next-line
+      const page = this.props.location.pathname + this.props.location.search;
       trackPage(page);
     }
 
-    componentWillReceiveProps(nextProps) {
-      const currentPage = this.props.location.pathname;
-      const nextPage = nextProps.location.pathname;
+    componentDidUpdate(prevProps) {
+      const currentPage =
+        prevProps.location.pathname + prevProps.location.search;
+      const nextPage =
+        this.props.location.pathname + this.props.location.search;
 
       if (currentPage !== nextPage) {
         trackPage(nextPage);
