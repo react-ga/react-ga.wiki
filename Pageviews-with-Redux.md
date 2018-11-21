@@ -1,7 +1,7 @@
 | Author | [@santosh-kore](https://github.com/santosh-kore) |
 | --- | --- |
-| Usage | -- |
-| Dependencies | -- |
+| Usage | Redux Middleware To Capture PageViews For Google Analytics |
+| Dependencies | redux, react-ga |
 
 For original PR see: [#307](https://github.com/react-ga/react-ga/pull/307)
 
