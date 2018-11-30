@@ -9,7 +9,6 @@ For original PR see: [#307](https://github.com/react-ga/react-ga/pull/307)
 
 ```js
 import { createStore, combineReducers, applyMiddleware } from 'redux'
-import thunk from 'redux-thunk'
 import ReactGA from 'react-ga';
 
 ReactGA.initialize('<GA_TRACKING_ID>');
