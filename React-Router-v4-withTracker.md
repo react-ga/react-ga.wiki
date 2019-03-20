@@ -93,3 +93,31 @@ export const withTracker = (WrappedComponent, options = {}) => {
 };
 
 ```
+
+React Hooks [TypeScript]
+```
+import React, { useEffect } from "react";
+import { RouteComponentProps } from "react-router-dom";
+
+import { useAnalytics } from "./context";
+
+export const withTracker = <P extends RouteComponentProps>(
+  WrappedComponent: React.ComponentType<P>,
+  extra = {},
+) => {
+  const analytics = useAnalytics();
+
+  return (props: P) => {
+    useEffect(() => {
+      analytics.trackPage({
+        hash: props.location.hash,
+        pathname: props.location.pathname,
+        search: props.location.search,
+        extra,
+      });
+    }, [props.location.pathname]);
+
+    return <WrappedComponent {...props} />;
+  };
+};
+```
