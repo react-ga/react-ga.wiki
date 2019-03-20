@@ -95,7 +95,7 @@ export const withTracker = (WrappedComponent, options = {}) => {
 ```
 
 React Hooks [TypeScript]
-```
+```tsc
 import React, { useEffect } from "react";
 import { RouteComponentProps } from "react-router-dom";
 
