@@ -97,24 +97,21 @@ export const withTracker = (WrappedComponent, options = {}) => {
 React Hooks [TypeScript]
 ```ts
 import React, { useEffect } from "react";
+import ReactGA from "react-ga";
 import { RouteComponentProps } from "react-router-dom";
-
-import { useAnalytics } from "./context";
 
 export const withTracker = <P extends RouteComponentProps>(
   WrappedComponent: React.ComponentType<P>,
-  extra = {},
+  options = {},
 ) => {
-  const analytics = useAnalytics();
+  const trackPage = (page: string) => {
+    ReactGA.set({ page, ...options });
+    ReactGA.pageview(page);
+  };
 
   return (props: P) => {
     useEffect(() => {
-      analytics.trackPage({
-        hash: props.location.hash,
-        pathname: props.location.pathname,
-        search: props.location.search,
-        extra,
-      });
+      trackPage(props.location.pathname);
     }, [props.location.pathname]);
 
     return <WrappedComponent {...props} />;
