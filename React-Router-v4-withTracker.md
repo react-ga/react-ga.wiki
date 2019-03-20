@@ -97,12 +97,12 @@ export const withTracker = (WrappedComponent, options = {}) => {
 React Hooks [TypeScript]
 ```ts
 import React, { useEffect } from "react";
-import ReactGA from "react-ga";
+import ReactGA, { FieldsObject } from "react-ga";
 import { RouteComponentProps } from "react-router-dom";
 
 export const withTracker = <P extends RouteComponentProps>(
   WrappedComponent: React.ComponentType<P>,
-  options = {},
+  options: FieldsObject = {},
 ) => {
   const trackPage = (page: string) => {
     ReactGA.set({ page, ...options });
@@ -116,5 +116,5 @@ export const withTracker = <P extends RouteComponentProps>(
 
     return <WrappedComponent {...props} />;
   };
-};
+}
 ```
