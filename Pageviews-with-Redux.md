@@ -14,7 +14,7 @@ import ReactGA from 'react-ga';
 ReactGA.initialize('<GA_TRACKING_ID>');
 const gaTrackingMiddleware = store => next => action => {
   if (action.type === '@@router/LOCATION_CHANGE') {
-    const nextPage = `${action.payload.pathname}${action.payload.search}`;
+    const nextPage = `${action.payload.location.pathname}${action.payload.location.search}`;
     trackPage(nextPage);
   }
    return next(action);
