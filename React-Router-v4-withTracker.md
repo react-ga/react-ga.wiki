@@ -72,6 +72,8 @@ With react hooks:
 import React, { useEffect } from "react";
 import ReactGA from "react-ga";
 
+ReactGA.initialize("UA-0000000-0");
+
 export const withTracker = (WrappedComponent, options = {}) => {
   const trackPage = page => {
     ReactGA.set({
