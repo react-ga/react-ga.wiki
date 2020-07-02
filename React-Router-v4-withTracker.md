@@ -74,7 +74,7 @@ import ReactGA from "react-ga";
 
 ReactGA.initialize("UA-0000000-0");
 
-export const withTracker = (WrappedComponent, options = {}) => {
+export default (WrappedComponent, options = {}) => {
   const trackPage = page => {
     ReactGA.set({
       page,
@@ -104,7 +104,7 @@ import { RouteComponentProps } from "react-router-dom";
 
 ReactGA.initialize("UA-0000000-0");
 
-export const withTracker = <P extends RouteComponentProps>(
+export default <P extends RouteComponentProps>(
   WrappedComponent: React.ComponentType<P>,
   options: FieldsObject = {},
 ) => {
