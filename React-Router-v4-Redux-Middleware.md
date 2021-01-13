@@ -1,7 +1,7 @@
 You can also listen for a route change. React router dispatches an action type `@@router/LOCATION_CHANGE` every time the route changes. We are going to write a redux middleware to catch that. For more information about redux middleware visit the official docs https://redux.js.org/docs/advanced/Middleware.html
 
 ### reactGAMiddlewares.js
-```
+```js
 import ReactGA from 'react-ga'
 
 const options = {}
@@ -33,7 +33,7 @@ Every time the page changes we use `trackPage`. Search queries are also checked.
 
 Now let's add this middleware to redux and connect everything.
 ### configureStore.js
-```
+```js
 import { applyMiddleware, combineReducers, compose, createStore } from 'redux'
 import { routerMiddleware, routerReducer } from 'react-router-redux'
 import * as reducers from '../reducers'
@@ -64,7 +64,7 @@ export default function (initialState, browserHistory) {
 ```
 
 ### Root.js
-```
+```js
 import React from 'react'
 import { Provider } from 'react-redux'
 import ReactGA from 'react-ga'
