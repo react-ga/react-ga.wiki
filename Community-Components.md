@@ -2,3 +2,4 @@
 * [React Router v4 Redux Middleware](https://github.com/react-ga/react-ga/wiki/React-Router-v4-Redux-Middleware)
 * [React Router v4 withTracker](https://github.com/react-ga/react-ga/wiki/React-Router-v4-withTracker)
 * [withPageView](https://github.com/react-ga/react-ga/wiki/withPageView)
+* [Google Analytics for Next.js with next/router](https://gist.github.com/crucialfelix/a2813a58e68b034bd28ea09163ffb5f0)
